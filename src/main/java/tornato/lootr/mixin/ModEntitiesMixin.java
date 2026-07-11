@@ -1,6 +1,7 @@
 package tornato.lootr.mixin;
 
 import eu.pb4.polymer.core.api.entity.PolymerEntityUtils;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EntityType;
 import noobanidus.mods.lootr.common.entity.LootrChestMinecartEntity;
 import noobanidus.mods.lootr.common.entity.LootrItemFrame;
@@ -16,11 +17,11 @@ public class ModEntitiesMixin {
     private static void lootrPolymer$registerEntityOverlays(CallbackInfo ci) {
         PolymerEntityUtils.registerOverlay(
                 (EntityType<LootrChestMinecartEntity>) (EntityType<?>) ModEntities.MINECART_WITH_CHEST,
-                entity -> context -> EntityType.CHEST_MINECART
+                entity -> context -> EntityTypes.CHEST_MINECART
         );
         PolymerEntityUtils.registerOverlay(
                 (EntityType<LootrItemFrame>) (EntityType<?>) ModEntities.ITEM_FRAME,
-                entity -> context -> EntityType.ITEM_FRAME
+                entity -> context -> EntityTypes.ITEM_FRAME
         );
     }
 }

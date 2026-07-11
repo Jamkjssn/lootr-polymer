@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "id": "lootr_polymer",
-    "version": "2.0.0+26.1",
+    "version": "2.0.3+26.2",
     "name": "LootrPolymer",
     "description": "Server-side polymer wrapper for Lootr.",
     "authors": ["TorNato"],
@@ -18,9 +18,9 @@
         "lootrPolymer.mixins.json"
     ],
     "depends": {
-        "fabricloader": ">=0.18.5",
+        "fabricloader": ">=0.19.3",
         "fabric-api": "*",
-        "minecraft": "~26.1",
+        "minecraft": ">=26.1 <26.2",
         "java": ">=25",
         "lootr": "*",
         "polymer-core": "*",

@@ -29,17 +29,21 @@ public class LootrPolymer implements ModInitializer {
      * Anything not in this map falls back to STRUCTURE_BLOCK so it's obvious if a
      * new Lootr block was added upstream and isn't yet handled here.
      */
-    public static final Map<Block, Block> BLOCKS = Map.of(
-            ModBlocks.CHEST, Blocks.CHEST,
-            ModBlocks.BARREL, Blocks.BARREL,
-            ModBlocks.TRAPPED_CHEST, Blocks.TRAPPED_CHEST,
-            ModBlocks.SHULKER_BOX, Blocks.SHULKER_BOX,
-            ModBlocks.SUSPICIOUS_SAND, Blocks.SUSPICIOUS_SAND,
-            ModBlocks.SUSPICIOUS_GRAVEL, Blocks.SUSPICIOUS_GRAVEL,
-            ModBlocks.DECORATED_POT, Blocks.DECORATED_POT,
+    public static final Map<Block, Block> BLOCKS = Map.ofEntries(
+            Map.entry(ModBlocks.CHEST, Blocks.CHEST),
+            Map.entry(ModBlocks.BARREL, Blocks.BARREL),
+            Map.entry(ModBlocks.TRAPPED_CHEST, Blocks.TRAPPED_CHEST),
+            Map.entry(ModBlocks.SHULKER_BOX, Blocks.SHULKER_BOX),
+            Map.entry(ModBlocks.SUSPICIOUS_SAND, Blocks.SUSPICIOUS_SAND),
+            Map.entry(ModBlocks.SUSPICIOUS_GRAVEL, Blocks.SUSPICIOUS_GRAVEL),
+            Map.entry(ModBlocks.DECORATED_POT, Blocks.DECORATED_POT),
             // Trophy is a custom HorizontalDirectional block; player head is the
             // closest vanilla approximation. Not pixel-perfect, refine if needed.
-            ModBlocks.TROPHY, Blocks.BLAST_FURNACE
+            Map.entry(ModBlocks.TROPHY, Blocks.BLAST_FURNACE),
+            Map.entry(ModBlocks.COPPER_CHEST, Blocks.COPPER_CHEST.weathering().unaffected()),
+            Map.entry(ModBlocks.EXPOSED_COPPER_CHEST, Blocks.COPPER_CHEST.weathering().exposed()),
+            Map.entry(ModBlocks.WEATHERED_COPPER_CHEST, Blocks.COPPER_CHEST.weathering().weathered()),
+            Map.entry(ModBlocks.OXIDIZED_COPPER_CHEST, Blocks.COPPER_CHEST.weathering().oxidized())
     );
 
     @Override
@@ -52,7 +56,7 @@ public class LootrPolymer implements ModInitializer {
                         PackActivationType.ALWAYS_ENABLED));
 
         excludeFromSync(BuiltInRegistries.CUSTOM_STAT, ModStats.LOOTED_LOCATION);
-        RegistrySyncUtils.setServerEntry(BuiltInRegistries.PARTICLE_TYPE, ModParticles.UNOPENED_PARTCLE);
+        RegistrySyncUtils.setServerEntry(BuiltInRegistries.PARTICLE_TYPE, ModParticles.UNOPENED_PARTICLE);
         RegistrySyncUtils.setServerEntry(BuiltInRegistries.PARTICLE_TYPE, ModParticles.REFRESH_PARTICLE);
     }
 

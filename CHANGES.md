@@ -58,3 +58,23 @@
 ```
 
 If polymer methods don't resolve, open the polymer-core / polymer-virtual-entity source jars in your IDE and search for `registerOverlay` / `registerBlockEntity` to find the current names. Each broken call site is independent and 1–3 lines.
+
+# LootrPolymer - 26.2 update notes
+Id first lilke to note I did not create this mod or even do the 26.1 update. I'm very new to modding and would not consider myself a reliable source of information
+
+## Changes
+
+### Gradel.properties
+Updated mod versions to the newest ones
+
+### build.gradle
+updated modrinth lootr path to the updated version ID of lootr
+
+### LootrPolymer.java
+Fixed a typo and redid block mapping to add new blocks
+
+### BlockEntities and Entities
+Added correct import files
+
+### Items
+Added the new copper blocks
